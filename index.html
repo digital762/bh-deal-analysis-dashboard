@@ -45,6 +45,21 @@
 
   .footnote{font-size:11px;color:var(--muted);margin-top:10px;}
 
+  .chart-svg{display:block;margin:0 auto;width:100%;height:auto;}
+
+  .ranklist{display:flex;flex-direction:column;gap:10px;}
+  .rank-row{display:grid;grid-template-columns:var(--label-w,200px) 1fr auto;align-items:center;column-gap:14px;}
+  .rank-label{font-size:13px;color:var(--navy);line-height:1.3;}
+  .bar-track{background:#EFEBE2;border-radius:4px;height:16px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;background:var(--navy);min-width:3px;}
+  .bar-fill.gold{background:var(--gold);}
+  .bar-value{font-size:12.5px;color:var(--navy);white-space:nowrap;}
+
+  .bargroup-list{display:flex;flex-direction:column;gap:16px;}
+  .bargroup-label{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .bar-row{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;margin-bottom:5px;}
+  .bar-row:last-child{margin-bottom:0;}
+
   .tabs{display:flex;gap:8px;margin-bottom:22px;}
   .tab-btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;}
   .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
@@ -87,7 +102,7 @@
     <span><i class="dot" style="background:#C9A876;border-radius:50%"></i>Leads (line)</span>
     <span><i class="dot" style="background:#4C9A6C;border-radius:50%"></i>Deals closed</span>
   </div>
-  <svg viewBox="0 0 640 220" style="width:100%;max-height:240px">
+  <svg viewBox="0 0 640 220" class="chart-svg" style="max-width:640px">
     <rect x="40.0" y="14.3" width="43.4" height="179.7" rx="4" fill="#1F343F" opacity="0.88"/>
 <text x="61.7" y="212" font-size="11" fill="#7C8B92" text-anchor="middle">Jan</text>
 <rect x="143.3" y="10.0" width="43.4" height="184.0" rx="4" fill="#1F343F" opacity="0.88"/>
@@ -124,23 +139,23 @@
       <span><i class="dot" style="background:#1F343F"></i>Spend</span>
       <span><i class="dot" style="background:#C9A876"></i>Revenue (commission)</span>
     </div>
-    <svg viewBox="0 0 560 175" style="width:100%">
-      <text x="0" y="20" font-size="15" fill="#1F343F" font-weight="700">Off-plan</text>
-<rect x="155" y="8" width="86.9" height="16" rx="3" fill="#1F343F"/>
-<text x="249.9" y="20" font-size="13.5" fill="#1F343F">AED 167,992</text>
-<rect x="155" y="29" width="58.2" height="16" rx="3" fill="#C9A876"/>
-<text x="221.2" y="41" font-size="13.5" fill="#1F343F">AED 112,500</text>
-<text x="0" y="81" font-size="15" fill="#1F343F" font-weight="700">BH Exclusive</text>
-<rect x="155" y="69" width="310.0" height="16" rx="3" fill="#1F343F"/>
-<text x="473.0" y="81" font-size="13.5" fill="#1F343F">AED 598,965</text>
-<rect x="155" y="90" width="2.0" height="16" rx="3" fill="#C9A876"/>
-<text x="163.0" y="102" font-size="13.5" fill="#1F343F">AED 0</text>
-<text x="0" y="142" font-size="15" fill="#1F343F" font-weight="700">BH</text>
-<rect x="155" y="130" width="25.5" height="16" rx="3" fill="#1F343F"/>
-<text x="188.5" y="142" font-size="13.5" fill="#1F343F">AED 49,307</text>
-<rect x="155" y="151" width="2.0" height="16" rx="3" fill="#C9A876"/>
-<text x="163.0" y="163" font-size="13.5" fill="#1F343F">AED 0</text>
-    </svg>
+    <div class="bargroup-list">
+      <div class="bargroup">
+        <div class="bargroup-label">Off-plan</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:28.1%"></div></div><div class="bar-value">AED 167,992</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:18.8%"></div></div><div class="bar-value">AED 112,500</div></div>
+      </div>
+      <div class="bargroup">
+        <div class="bargroup-label">BH Exclusive</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">AED 598,965</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:1%"></div></div><div class="bar-value">AED 0</div></div>
+      </div>
+      <div class="bargroup">
+        <div class="bargroup-label">BH</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:8.2%"></div></div><div class="bar-value">AED 49,307</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:1%"></div></div><div class="bar-value">AED 0</div></div>
+      </div>
+    </div>
   </div>
   <div class="section">
     <h2>2b · Spend vs. Revenue by Channel</h2>
@@ -149,23 +164,23 @@
       <span><i class="dot" style="background:#1F343F"></i>Spend</span>
       <span><i class="dot" style="background:#C9A876"></i>Revenue (commission)</span>
     </div>
-    <svg viewBox="0 0 560 175" style="width:100%">
-      <text x="0" y="20" font-size="15" fill="#1F343F" font-weight="700">Meta</text>
-<rect x="155" y="8" width="310.0" height="16" rx="3" fill="#1F343F"/>
-<text x="473.0" y="20" font-size="13.5" fill="#1F343F">AED 755,111</text>
-<rect x="155" y="29" width="46.2" height="16" rx="3" fill="#C9A876"/>
-<text x="209.2" y="41" font-size="13.5" fill="#1F343F">AED 112,500</text>
-<text x="0" y="81" font-size="15" fill="#1F343F" font-weight="700">Google Search</text>
-<rect x="155" y="69" width="20.4" height="16" rx="3" fill="#1F343F"/>
-<text x="183.4" y="81" font-size="13.5" fill="#1F343F">AED 49,566</text>
-<rect x="155" y="90" width="2.0" height="16" rx="3" fill="#C9A876"/>
-<text x="163.0" y="102" font-size="13.5" fill="#1F343F">AED 0</text>
-<text x="0" y="142" font-size="15" fill="#1F343F" font-weight="700">Google Display</text>
-<rect x="155" y="130" width="3.6" height="16" rx="3" fill="#1F343F"/>
-<text x="166.6" y="142" font-size="13.5" fill="#1F343F">AED 8,748</text>
-<rect x="155" y="151" width="2.0" height="16" rx="3" fill="#C9A876"/>
-<text x="163.0" y="163" font-size="13.5" fill="#1F343F">AED 0</text>
-    </svg>
+    <div class="bargroup-list">
+      <div class="bargroup">
+        <div class="bargroup-label">Meta</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">AED 755,111</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:14.9%"></div></div><div class="bar-value">AED 112,500</div></div>
+      </div>
+      <div class="bargroup">
+        <div class="bargroup-label">Google Search</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:6.6%"></div></div><div class="bar-value">AED 49,566</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:1%"></div></div><div class="bar-value">AED 0</div></div>
+      </div>
+      <div class="bargroup">
+        <div class="bargroup-label">Google Display</div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill" style="width:1.2%"></div></div><div class="bar-value">AED 8,748</div></div>
+        <div class="bar-row"><div class="bar-track"><div class="bar-fill gold" style="width:1%"></div></div><div class="bar-value">AED 0</div></div>
+      </div>
+    </div>
     <div class="footnote">Meta is the only channel with a live deal right now — both closed deals (Investment Guide, Siniya) came through Facebook/Meta.</div>
   </div>
 </div>
@@ -178,38 +193,18 @@
     <span><i class="dot" style="background:#1F343F"></i>No deal yet</span>
     <span><i class="dot" style="background:#C9A876"></i>Closed a deal</span>
   </div>
-  <svg viewBox="0 0 1000 246" style="width:100%;max-height:280px">
-    <text x="0" y="18" font-size="12.5" fill="#1F343F">Nova tower</text>
-<rect x="230" y="6" width="680.0" height="16" rx="3" fill="#1F343F"/>
-<text x="918.0" y="18" font-size="11.5" fill="#1F343F">AED 175,962</text>
-<text x="0" y="42" font-size="12.5" fill="#1F343F">Vayla</text>
-<rect x="230" y="30" width="673.2" height="16" rx="3" fill="#1F343F"/>
-<text x="911.2" y="42" font-size="11.5" fill="#1F343F">AED 174,196</text>
-<text x="0" y="66" font-size="12.5" fill="#1F343F">Solen</text>
-<rect x="230" y="54" width="664.7" height="16" rx="3" fill="#1F343F"/>
-<text x="902.7" y="66" font-size="11.5" fill="#1F343F">AED 172,009</text>
-<text x="0" y="90" font-size="12.5" fill="#1F343F">42 East</text>
-<rect x="230" y="78" width="296.8" height="16" rx="3" fill="#1F343F"/>
-<text x="534.8" y="90" font-size="11.5" fill="#1F343F">AED 76,799</text>
-<text x="0" y="114" font-size="12.5" fill="#1F343F">Ghaf woods</text>
-<rect x="230" y="102" width="291.6" height="16" rx="3" fill="#1F343F"/>
-<text x="529.6" y="114" font-size="11.5" fill="#1F343F">AED 75,455</text>
-<text x="0" y="138" font-size="12.5" fill="#1F343F">Emaar (Dubai South/Mina Rashid/Hills)</text>
-<rect x="230" y="126" width="185.7" height="16" rx="3" fill="#1F343F"/>
-<text x="423.7" y="138" font-size="11.5" fill="#1F343F">AED 48,043</text>
-<text x="0" y="162" font-size="12.5" fill="#1F343F">Webinar</text>
-<rect x="230" y="150" width="87.2" height="16" rx="3" fill="#1F343F"/>
-<text x="325.2" y="162" font-size="11.5" fill="#1F343F">AED 22,553</text>
-<text x="0" y="186" font-size="12.5" fill="#1F343F">Custom Audience</text>
-<rect x="230" y="174" width="64.2" height="16" rx="3" fill="#1F343F"/>
-<text x="302.2" y="186" font-size="11.5" fill="#1F343F">AED 16,613</text>
-<text x="0" y="210" font-size="12.5" fill="#1F343F">Price Drop</text>
-<rect x="230" y="198" width="43.1" height="16" rx="3" fill="#1F343F"/>
-<text x="281.1" y="210" font-size="11.5" fill="#1F343F">AED 11,152</text>
-<text x="0" y="234" font-size="12.5" fill="#1F343F">Investment Guide</text>
-<rect x="230" y="222" width="32.0" height="16" rx="3" fill="#C9A876"/>
-<text x="270.0" y="234" font-size="11.5" fill="#1F343F">AED 8,280 · deal</text>
-  </svg>
+  <div class="ranklist" style="--label-w:230px">
+    <div class="rank-row"><div class="rank-label">Nova tower</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">AED 175,962</div></div>
+    <div class="rank-row"><div class="rank-label">Vayla</div><div class="bar-track"><div class="bar-fill" style="width:99%"></div></div><div class="bar-value">AED 174,196</div></div>
+    <div class="rank-row"><div class="rank-label">Solen</div><div class="bar-track"><div class="bar-fill" style="width:97.8%"></div></div><div class="bar-value">AED 172,009</div></div>
+    <div class="rank-row"><div class="rank-label">42 East</div><div class="bar-track"><div class="bar-fill" style="width:43.6%"></div></div><div class="bar-value">AED 76,799</div></div>
+    <div class="rank-row"><div class="rank-label">Ghaf woods</div><div class="bar-track"><div class="bar-fill" style="width:42.9%"></div></div><div class="bar-value">AED 75,455</div></div>
+    <div class="rank-row"><div class="rank-label">Emaar (Dubai South/Mina Rashid/Hills)</div><div class="bar-track"><div class="bar-fill" style="width:27.3%"></div></div><div class="bar-value">AED 48,043</div></div>
+    <div class="rank-row"><div class="rank-label">Webinar</div><div class="bar-track"><div class="bar-fill" style="width:12.8%"></div></div><div class="bar-value">AED 22,553</div></div>
+    <div class="rank-row"><div class="rank-label">Custom Audience</div><div class="bar-track"><div class="bar-fill" style="width:9.4%"></div></div><div class="bar-value">AED 16,613</div></div>
+    <div class="rank-row"><div class="rank-label">Price Drop</div><div class="bar-track"><div class="bar-fill" style="width:6.3%"></div></div><div class="bar-value">AED 11,152</div></div>
+    <div class="rank-row"><div class="rank-label">Investment Guide</div><div class="bar-track"><div class="bar-fill gold" style="width:4.7%"></div></div><div class="bar-value">AED 8,280 · deal</div></div>
+  </div>
   <div class="footnote">Siniya isn't shown to scale: it closed a 32.5K-commission deal on zero 2026 spend — its media ran in 2025, so it can't sit on this spend axis but its deal is counted everywhere else.</div>
 </div>
 
@@ -217,7 +212,7 @@
 <div class="section">
   <h2>4 · Lead-to-Deal Conversion Time</h2>
   <div class="goal">How long a lead takes to become a closed deal</div>
-  <svg viewBox="0 0 640 130" style="width:100%;max-height:150px">
+  <svg viewBox="0 0 640 130" class="chart-svg" style="max-width:640px">
     <line x1="30" y1="70" x2="610" y2="70" stroke="#E7E2D8" stroke-width="2"/>
 <line x1="30.0" y1="66" x2="30.0" y2="74" stroke="#7C8B92" stroke-width="1"/>
 <text x="30.0" y="90" font-size="10.5" fill="#7C8B92" text-anchor="middle">0mo</text>
@@ -258,89 +253,45 @@
 <div class="section">
   <h2>Deals &amp; Revenue by Source</h2>
   <div class="goal">Where the closed business actually came from</div>
-  <svg viewBox="0 0 560 104" style="width:100%">
-    <text x="0" y="23" font-size="14" fill="#1F343F" font-weight="700">Facebook</text>
-<rect x="150" y="8" width="320.0" height="20" rx="4" fill="#1F343F"/>
-<text x="480.0" y="23" font-size="12.5" fill="#1F343F">32 deals · AED 2.52M</text>
-<text x="0" y="55" font-size="14" fill="#1F343F" font-weight="700">Website/LP</text>
-<rect x="150" y="40" width="145.8" height="20" rx="4" fill="#1F343F"/>
-<text x="305.8" y="55" font-size="12.5" fill="#1F343F">15 deals · AED 1.15M</text>
-<text x="0" y="87" font-size="14" fill="#1F343F" font-weight="700">Email</text>
-<rect x="150" y="72" width="8.6" height="20" rx="4" fill="#1F343F"/>
-<text x="168.6" y="87" font-size="12.5" fill="#1F343F">1 deal · AED 68K</text>
-  </svg>
+  <div class="ranklist" style="--label-w:130px">
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">32 deals · AED 2.52M</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Website/LP</div><div class="bar-track"><div class="bar-fill" style="width:46.9%"></div></div><div class="bar-value">15 deals · AED 1.15M</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Email</div><div class="bar-track"><div class="bar-fill" style="width:3.1%"></div></div><div class="bar-value">1 deal · AED 68K</div></div>
+  </div>
 </div>
 
 <div class="section">
   <h2>Most Effective Campaigns (Facebook)</h2>
   <div class="goal">Ranked by closed commission revenue — which Facebook campaigns actually paid off</div>
-  <svg viewBox="0 0 640 268" style="width:100%">
-    <text x="0" y="21" font-size="13" fill="#1F343F" font-weight="600">OFF-DHB-Opula-Mar-2025</text>
-<rect x="225" y="8" width="245.0" height="17" rx="3" fill="#1F343F"/>
-<text x="480.0" y="21" font-size="11.5" fill="#1F343F">10 deals</text>
-<text x="0" y="47" font-size="13" fill="#1F343F" font-weight="600">OFF-Ghaf-Woods-2025</text>
-<rect x="225" y="34" width="244.2" height="17" rx="3" fill="#1F343F"/>
-<text x="479.2" y="47" font-size="11.5" fill="#1F343F">10 deals</text>
-<text x="0" y="73" font-size="13" fill="#1F343F" font-weight="600">OFF-Dubai-Hills-Estate-Jan-2025</text>
-<rect x="225" y="60" width="56.8" height="17" rx="3" fill="#1F343F"/>
-<text x="291.8" y="73" font-size="11.5" fill="#1F343F">3 deals</text>
-<text x="0" y="99" font-size="13" fill="#1F343F" font-weight="600">off-solendso2025</text>
-<rect x="225" y="86" width="56.0" height="17" rx="3" fill="#1F343F"/>
-<text x="291.0" y="99" font-size="11.5" fill="#1F343F">3 deals</text>
-<text x="0" y="125" font-size="13" fill="#1F343F" font-weight="600">BH-Exclusive-BS-Vayla</text>
-<rect x="225" y="112" width="33.2" height="17" rx="3" fill="#1F343F"/>
-<text x="268.2" y="125" font-size="11.5" fill="#1F343F">1 deal</text>
-<text x="0" y="151" font-size="13" fill="#1F343F" font-weight="600">BH-Exclusive-AlAnsari-Nova-Tower</text>
-<rect x="225" y="138" width="23.7" height="17" rx="3" fill="#1F343F"/>
-<text x="258.7" y="151" font-size="11.5" fill="#1F343F">1 deal</text>
-<text x="0" y="177" font-size="13" fill="#1F343F" font-weight="600">OFF-Dubai-Hills-Estate</text>
-<rect x="225" y="164" width="22.4" height="17" rx="3" fill="#1F343F"/>
-<text x="257.4" y="177" font-size="11.5" fill="#1F343F">1 deal</text>
-<text x="0" y="203" font-size="13" fill="#1F343F" font-weight="600">OFF-DHB-Opula-Intl-2025</text>
-<rect x="225" y="190" width="17.9" height="17" rx="3" fill="#1F343F"/>
-<text x="252.9" y="203" font-size="11.5" fill="#1F343F">1 deal</text>
-<text x="0" y="229" font-size="13" fill="#1F343F" font-weight="600">OFF-NovaTower-AUG25</text>
-<rect x="225" y="216" width="16.2" height="17" rx="3" fill="#1F343F"/>
-<text x="251.2" y="229" font-size="11.5" fill="#1F343F">1 deal</text>
-<text x="0" y="255" font-size="13" fill="#1F343F" font-weight="600">OFF-Takaya-Motor-City-Acq...</text>
-<rect x="225" y="242" width="13.1" height="17" rx="3" fill="#1F343F"/>
-<text x="248.1" y="255" font-size="11.5" fill="#1F343F">1 deal</text>
-  </svg>
+  <div class="ranklist" style="--label-w:260px">
+    <div class="rank-row"><div class="rank-label">OFF-DHB-Opula-Mar-2025</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">10 deals</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-Ghaf-Woods-2025</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">10 deals</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-Dubai-Hills-Estate-Jan-2025</div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><div class="bar-value">3 deals</div></div>
+    <div class="rank-row"><div class="rank-label">off-solendso2025</div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><div class="bar-value">3 deals</div></div>
+    <div class="rank-row"><div class="rank-label">BH-Exclusive-BS-Vayla</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+    <div class="rank-row"><div class="rank-label">BH-Exclusive-AlAnsari-Nova-Tower</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-Dubai-Hills-Estate</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-DHB-Opula-Intl-2025</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-NovaTower-AUG25</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+    <div class="rank-row"><div class="rank-label">OFF-Takaya-Motor-City-Acq...</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">1 deal</div></div>
+  </div>
   <div class="footnote">OFF-DHB-Opula-Mar-2025 and OFF-Ghaf-Woods-2025 are neck-and-neck at the top of Facebook specifically. No 2025 ad-spend data exists in this sheet, so this ranks by revenue, not spend-based ROI.</div>
 </div>
 
 <div class="section">
   <h2>Deals Closed, by Project</h2>
   <div class="goal">Every project with a closed deal in 2025, by the unit actually purchased</div>
-  <svg viewBox="0 0 560 231" style="width:100%">
-    <text x="0" y="20" font-size="13" fill="#1F343F" font-weight="600">Opula</text>
-<rect x="155" y="6" width="315.0" height="16" rx="3" fill="#1F343F"/>
-<text x="478.0" y="20" font-size="11.5" fill="#1F343F">19 deals · AED 1,453,200 comm</text>
-<text x="0" y="45" font-size="13" fill="#1F343F" font-weight="600">Ghaf Woods</text>
-<rect x="155" y="31" width="122.0" height="16" rx="3" fill="#1F343F"/>
-<text x="285.0" y="45" font-size="11.5" fill="#1F343F">7 deals · AED 562,720 comm</text>
-<text x="0" y="70" font-size="13" fill="#1F343F" font-weight="600">Solen</text>
-<rect x="155" y="56" width="101.9" height="16" rx="3" fill="#1F343F"/>
-<text x="264.9" y="70" font-size="11.5" fill="#1F343F">6 deals · AED 470,240 comm</text>
-<text x="0" y="95" font-size="13" fill="#1F343F" font-weight="600">Other Projects</text>
-<rect x="155" y="81" width="92.0" height="16" rx="3" fill="#1F343F"/>
-<text x="255.0" y="95" font-size="11.5" fill="#1F343F">6 deals · AED 424,534 comm</text>
-<text x="0" y="120" font-size="13" fill="#1F343F" font-weight="600">California Village</text>
-<rect x="155" y="106" width="56.0" height="16" rx="3" fill="#1F343F"/>
-<text x="219.0" y="120" font-size="11.5" fill="#1F343F">3 deals · AED 258,351 comm</text>
-<text x="0" y="145" font-size="13" fill="#1F343F" font-weight="600">Nova Tower</text>
-<rect x="155" y="131" width="48.0" height="16" rx="3" fill="#1F343F"/>
-<text x="211.0" y="145" font-size="11.5" fill="#1F343F">3 deals · AED 221,480 comm</text>
-<text x="0" y="170" font-size="13" fill="#1F343F" font-weight="600">Skyhills Astra</text>
-<rect x="155" y="156" width="44.1" height="16" rx="3" fill="#1F343F"/>
-<text x="207.1" y="170" font-size="11.5" fill="#1F343F">2 deals · AED 203,621 comm</text>
-<text x="0" y="195" font-size="13" fill="#1F343F" font-weight="600">Dubai South (Golf)</text>
-<rect x="155" y="181" width="31.4" height="16" rx="3" fill="#1F343F"/>
-<text x="194.4" y="195" font-size="11.5" fill="#1F343F">2 deals · AED 144,871 comm</text>
-<text x="0" y="220" font-size="13" fill="#1F343F" font-weight="600">Vayla</text>
-<rect x="155" y="206" width="2.0" height="16" rx="3" fill="#1F343F"/>
-<text x="163.0" y="220" font-size="11.5" fill="#1F343F">0 deals — its lead closed on Solen</text>
-  </svg>
+  <div class="ranklist" style="--label-w:170px">
+    <div class="rank-row"><div class="rank-label">Opula</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">19 deals · AED 1,453,200 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Ghaf Woods</div><div class="bar-track"><div class="bar-fill" style="width:38.7%"></div></div><div class="bar-value">7 deals · AED 562,720 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Solen</div><div class="bar-track"><div class="bar-fill" style="width:32.4%"></div></div><div class="bar-value">6 deals · AED 470,240 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Other Projects</div><div class="bar-track"><div class="bar-fill" style="width:29.2%"></div></div><div class="bar-value">6 deals · AED 424,534 comm</div></div>
+    <div class="rank-row"><div class="rank-label">California Village</div><div class="bar-track"><div class="bar-fill" style="width:17.8%"></div></div><div class="bar-value">3 deals · AED 258,351 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Nova Tower</div><div class="bar-track"><div class="bar-fill" style="width:15.2%"></div></div><div class="bar-value">3 deals · AED 221,480 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Skyhills Astra</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-value">2 deals · AED 203,621 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Dubai South (Golf)</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-value">2 deals · AED 144,871 comm</div></div>
+    <div class="rank-row"><div class="rank-label">Vayla</div><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><div class="bar-value">0 deals — its lead closed on Solen</div></div>
+  </div>
   <div class="footnote">Vayla shows 0 — its one campaign lead closed on a Solen unit instead. Ghaf Woods' campaign generated 11 closed leads total, but only 7 bought an actual Ghaf Woods unit. "Other Projects" groups Park Ridge, Expo City Sidr Residences, Riverside Crescent, Vida Residences Hillside, Windsor House, and Siniyah Island — one deal each, none big enough on their own to warrant a separate line.</div>
 </div>
 
@@ -383,77 +334,47 @@
 <div class="section">
   <h2>Spend &amp; Leads, by Month/Channel</h2>
   <div class="goal">Where the City Tower budget went</div>
-  <svg viewBox="0 0 560 95" style="width:100%">
-    <text x="0" y="21" font-size="14" fill="#1F343F" font-weight="700">May · Meta</text>
-<rect x="150" y="8" width="272.2" height="18" rx="4" fill="#1F343F"/>
-<text x="432.2" y="21" font-size="12.5" fill="#1F343F">341 leads · AED 23,392</text>
-<text x="0" y="50" font-size="14" fill="#1F343F" font-weight="700">June · Meta</text>
-<rect x="150" y="37" width="320.0" height="18" rx="4" fill="#1F343F"/>
-<text x="480.0" y="50" font-size="12.5" fill="#1F343F">266 leads · AED 27,499</text>
-<text x="0" y="79" font-size="14" fill="#1F343F" font-weight="700">May · Google Search</text>
-<rect x="150" y="66" width="14.4" height="18" rx="4" fill="#1F343F"/>
-<text x="174.4" y="79" font-size="12.5" fill="#1F343F">1 lead · AED 1,237</text>
-  </svg>
+  <div class="ranklist" style="--label-w:150px">
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">May · Meta</div><div class="bar-track"><div class="bar-fill" style="width:85.1%"></div></div><div class="bar-value">341 leads · AED 23,392</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">June · Meta</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">266 leads · AED 27,499</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">May · Google Search</div><div class="bar-track"><div class="bar-fill" style="width:4.5%"></div></div><div class="bar-value">1 lead · AED 1,237</div></div>
+  </div>
   <div class="footnote">Running on Meta since May, with a small Google Search test that's since been paused (1 lead on AED 1,237 spend).</div>
 </div>
 
 <div class="section">
   <h2>Viewing Requests, by Source</h2>
   <div class="goal">Of the 608 leads, 23 went as far as requesting a viewing — here's where those came from</div>
-  <svg viewBox="0 0 560 95" style="width:100%">
-    <text x="0" y="21" font-size="14" fill="#1F343F" font-weight="700">Facebook</text>
-<rect x="110" y="8" width="360.0" height="18" rx="4" fill="#1F343F"/>
-<text x="480.0" y="21" font-size="12.5" fill="#1F343F">13 viewings</text>
-<text x="0" y="50" font-size="14" fill="#1F343F" font-weight="700">Whatsapp</text>
-<rect x="110" y="37" width="249.2" height="18" rx="4" fill="#1F343F"/>
-<text x="369.2" y="50" font-size="12.5" fill="#1F343F">9 viewings</text>
-<text x="0" y="79" font-size="14" fill="#1F343F" font-weight="700">Email</text>
-<rect x="110" y="66" width="27.7" height="18" rx="4" fill="#1F343F"/>
-<text x="147.7" y="79" font-size="12.5" fill="#1F343F">1 viewing</text>
-  </svg>
+  <div class="ranklist" style="--label-w:100px">
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">13 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Whatsapp</div><div class="bar-track"><div class="bar-fill" style="width:69.2%"></div></div><div class="bar-value">9 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Email</div><div class="bar-track"><div class="bar-fill" style="width:7.7%"></div></div><div class="bar-value">1 viewing</div></div>
+  </div>
   <div class="footnote">Facebook and WhatsApp are carrying viewing requests almost evenly; Email is barely present.</div>
 </div>
 
 <div class="section">
   <h2>Facebook: Which Audience Is Working</h2>
   <div class="goal">13 Facebook viewings, grouped by audience type rather than by individual ad</div>
-  <svg viewBox="0 0 560 95" style="width:100%">
-    <text x="0" y="21" font-size="14" fill="#1F343F" font-weight="700">Interest-based / Cold (DT)</text>
-<rect x="220" y="8" width="250.0" height="18" rx="4" fill="#1F343F"/>
-<text x="480.0" y="21" font-size="12.5" fill="#1F343F">6 viewings</text>
-<text x="0" y="50" font-size="14" fill="#1F343F" font-weight="700">Retargeting (warm)</text>
-<rect x="220" y="37" width="166.7" height="18" rx="4" fill="#1F343F"/>
-<text x="396.7" y="50" font-size="12.5" fill="#1F343F">4 viewings</text>
-<text x="0" y="79" font-size="14" fill="#1F343F" font-weight="700">Lookalike (LAL)</text>
-<rect x="220" y="66" width="125.0" height="18" rx="4" fill="#1F343F"/>
-<text x="355.0" y="79" font-size="12.5" fill="#1F343F">3 viewings</text>
-  </svg>
+  <div class="ranklist" style="--label-w:210px">
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Interest-based / Cold (DT)</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">6 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Retargeting (warm)</div><div class="bar-track"><div class="bar-fill" style="width:66.7%"></div></div><div class="bar-value">4 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Lookalike (LAL)</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-value">3 viewings</div></div>
+  </div>
   <div class="footnote">Cold, interest-based targeting (renters, expats, business execs) is outperforming retargeting and lookalike audiences right now.</div>
 </div>
 
 <div class="section">
   <h2>Facebook: Which Campaign Is Working</h2>
   <div class="goal">Same 13 viewings, grouped by campaign — catalogue and unit-type variants merged</div>
-  <svg viewBox="0 0 640 182" style="width:100%">
-    <text x="0" y="21" font-size="14" fill="#1F343F" font-weight="700">Offer · DT (interest-based)</text>
-<rect x="220" y="8" width="250.0" height="18" rx="4" fill="#1F343F"/>
-<text x="480.0" y="21" font-size="12.5" fill="#1F343F">5 viewings</text>
-<text x="0" y="50" font-size="14" fill="#1F343F" font-weight="700">Catalogue · Retargeting</text>
-<rect x="220" y="37" width="150.0" height="18" rx="4" fill="#1F343F"/>
-<text x="380.0" y="50" font-size="12.5" fill="#1F343F">3 viewings</text>
-<text x="0" y="79" font-size="14" fill="#1F343F" font-weight="700">Units Acquisition · LAL</text>
-<rect x="220" y="66" width="100.0" height="18" rx="4" fill="#1F343F"/>
-<text x="330.0" y="79" font-size="12.5" fill="#1F343F">2 viewings</text>
-<text x="0" y="108" font-size="14" fill="#1F343F" font-weight="700">Project DT Acquisition</text>
-<rect x="220" y="95" width="50.0" height="18" rx="4" fill="#1F343F"/>
-<text x="280.0" y="108" font-size="12.5" fill="#1F343F">1 viewing</text>
-<text x="0" y="137" font-size="14" fill="#1F343F" font-weight="700">Project Retargeting</text>
-<rect x="220" y="124" width="50.0" height="18" rx="4" fill="#1F343F"/>
-<text x="280.0" y="137" font-size="12.5" fill="#1F343F">1 viewing</text>
-<text x="0" y="166" font-size="14" fill="#1F343F" font-weight="700">Project Catalogue · LAL</text>
-<rect x="220" y="153" width="50.0" height="18" rx="4" fill="#1F343F"/>
-<text x="280.0" y="166" font-size="12.5" fill="#1F343F">1 viewing</text>
-  </svg>
+  <div class="ranklist" style="--label-w:210px">
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Offer · DT (interest-based)</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">5 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Catalogue · Retargeting</div><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><div class="bar-value">3 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Units Acquisition · LAL</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-value">2 viewings</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Project DT Acquisition</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-value">1 viewing</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Project Retargeting</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-value">1 viewing</div></div>
+    <div class="rank-row"><div class="rank-label" style="font-size:14px;font-weight:700;">Project Catalogue · LAL</div><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><div class="bar-value">1 viewing</div></div>
+  </div>
   <div class="footnote">The "Offer" campaign targeting cold interest-based audiences is the single best performer at 5 viewings — consistent with the audience-level pattern above.</div>
 </div>
 
